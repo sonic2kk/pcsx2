@@ -31,6 +31,7 @@ public:
 		Column_LastPlayed,
 		Column_Size,
 		Column_Region,
+		Column_AchievementProgress,
 		Column_Compatibility,
 		Column_Cover,
 

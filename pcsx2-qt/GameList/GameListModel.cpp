@@ -18,7 +18,7 @@
 #include <QtGui/QPainter>
 
 static constexpr std::array<const char*, GameListModel::Column_Count> s_column_names = {
-	{"Type", "Code", "Title", "File Title", "CRC", "Time Played", "Last Played", "Size", "Region", "Compatibility", "Cover"}};
+	{"Type", "Code", "Title", "File Title", "CRC", "Time Played", "Last Played", "Size", "Region", "Achievements", "Compatibility", "Cover"}};
 
 static constexpr int COVER_ART_WIDTH = 350;
 static constexpr int COVER_ART_HEIGHT = 512;
@@ -367,6 +367,9 @@ QVariant GameListModel::data(const QModelIndex& index, int role) const
 				case Column_Compatibility:
 					return static_cast<int>(ge->compatibility_rating);
 
+				case Column_AchievementProgress:
+					return static_cast<int>(0);
+
 				case Column_Size:
 					return static_cast<qulonglong>(ge->total_size);
 
@@ -609,5 +612,6 @@ void GameListModel::setColumnDisplayNames()
 	m_column_display_names[Column_LastPlayed] = tr("Last Played");
 	m_column_display_names[Column_Size] = tr("Size");
 	m_column_display_names[Column_Region] = tr("Region");
+	m_column_display_names[Column_AchievementProgress] = tr("Achievements");
 	m_column_display_names[Column_Compatibility] = tr("Compatibility");
 }

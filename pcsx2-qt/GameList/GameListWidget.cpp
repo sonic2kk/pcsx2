@@ -582,7 +582,8 @@ void GameListWidget::resizeTableViewColumnsToFit()
 														 80, // last played
 														 80, // size
 														 60, // region
-														 120 // compatibility
+														 100, // achievements
+														 120, // compatibility
 													 });
 }
 
@@ -604,7 +605,8 @@ void GameListWidget::loadTableViewColumnVisibilitySettings()
 		true, // last played
 		true, // size
 		true, // region
-		true // compatibility
+		true, // achievements
+		true, // compatibility
 	}};
 
 	for (int column = 0; column < GameListModel::Column_Count; column++)
